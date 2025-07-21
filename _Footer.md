@@ -1,1 +1,1 @@
-xx
+Powered by Bamboo Note
