@@ -183,3 +183,75 @@ byte[] decryptedSessionKey = CWCryptoUtils.decrypt(privateKey, CWFileUtils.read(
 originText= CWCryptoUtils.decrypt(decryptedSessionKey, encryptedText);
 
 ```
+
+***
+
+
+## Same crypto logic with IOS Swift
+
+If you develop IOS app also and want to sync data with Android app, the encrypt/decrypt logic in both system must be same.  
+You can refer encrypt/decrypt code with IOS Swift here
+
+```Swift
+public final class CWCryptoUtils {
+    /**
+     * Convert string to hash using specific algorithm
+     * Available algorithm
+     * https://docs.oracle.com/javase/9/docs/specs/security/standard-names.html#messagedigest-algorithms
+     * <pre>
+     *     MD2, MD5
+     *     SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224, SHA-512/256
+     *     SHA3-224, SHA3-256, SHA3-384, SHA3-512
+     * </pre>
+     *
+     * @param text      original string
+     * @param algorithm algorithm
+     * @return hash string
+     */
+    public class func sha256String(_ text: String) -> String {
+        let sourceData = text.data(using: .utf8)!
+        return SHA256.hash(data: sourceData).compactMap { String(format: "%02x", $0) }.joined();
+    }
+    
+    public class func sha256Bytes(_ text: String) -> Data {
+        let sourceData = text.data(using: .utf8)!
+        return SHA256.hash(data: sourceData).withUnsafeBytes({
+            return Data(Array($0))
+        })
+    }
+
+    public class func generateSymmetricKey(keySize: Int) -> Data {
+        let symmetricKey = SymmetricKey(size: .init(bitCount: keySize * 8))
+        return symmetricKey.withUnsafeBytes {
+            return Data(Array($0))
+        }
+    }
+    
+    public class func encrypt(_ secretKey: Data, _ plain: Data) throws -> Data {
+        // Generate initialization vector.
+        // For GCM a 12 byte random byte-array is recommend by NIST because it’s faster and more secure
+        let nonce = generateSymmetricKey(keySize: 12)
+        
+        // Encrypt data by using AES with GCM (Galois/Counter Mode)
+        // Because GCM provides authentication and also slightly faster than CBC
+        // since it uses hardware acceleration
+        let secretkey = SymmetricKey(data: secretKey)
+        let sealedBox = try AES.GCM.seal(plain, using: secretkey, nonce: AES.GCM.Nonce(data: nonce))
+        return sealedBox.combined! // none(12 bytes) + cipher text + tag (16 bytes)
+    }
+    
+    public class func decrypt(_ secretKey: Data, _ cipherData: Data) throws -> Data {
+        let count = cipherData.count
+        if count > 28 {
+            let key = SymmetricKey(data: secretKey)
+            let nonce = cipherData.subdata(in: Range(0...11))
+            let cipherText = cipherData.subdata(in: Range(12...(count-17)))
+            let tag = cipherData.subdata(in: Range((count-16)...count-1))
+            let sealedBoxRestored = try! AES.GCM.SealedBox(nonce: AES.GCM.Nonce(data: nonce), ciphertext: cipherText, tag: tag)
+            return try AES.GCM.open(sealedBoxRestored, using: key)
+        } else {
+            return CWStreamUtils.stringToBytes("")
+        }
+    }
+}
+```
