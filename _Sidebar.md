@@ -10,7 +10,7 @@
   * [Recycle View](./Recycle-View)
   * [Calendar](./Calendar)
 * Utilities
-  * [File Management](./File-Management)
+  * [File Management](./file-manager)
   * [Crypto](./Crypto)
   * [Fake Search Engine](./Fake-Search-Engine)
   * [SQLite Wrapper](./DB-Wrapper)
