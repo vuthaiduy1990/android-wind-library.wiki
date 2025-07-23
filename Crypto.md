@@ -69,7 +69,7 @@ byte[] decrypted = CWCryptoUtils.decrypt(secretKey, encrypted);
 
 ***
 
-## Encrypt and Decrypt with Asymmetric Key
+## Encrypt/Decrypt with Asymmetric Key
 * `KeyPair CWCryptoUtils.generateAsymmetricKey()`
 * `PublicKey CWCryptoUtils.decodePubicKey(@NonNull byte[] data)`
 * `PrivateKey CWCryptoUtils.decodePrivateKey(@NonNull byte[] data)`
@@ -78,7 +78,7 @@ byte[] decrypted = CWCryptoUtils.decrypt(secretKey, encrypted);
 
 Use RAS (Cipher algorithm) and CBC (Cipher Block Chaining Mode)
 
-#### Generate asymmetric key
+#### Example-1: Generate asymmetric key
 ```Java
 KeyPair asymmetricKey = CWCryptoUtils.generateAsymmetricKey();
 
@@ -93,17 +93,93 @@ CWFileUtils.write(asymmetricKey.getPrivate().getEncoded(), privateKeyFile );
 PrivateKey privateKey = CWCryptoUtils.decodePrivateKey(privateKeyFile );
 ```
 
-#### Example-1: Encrypt/Decrypt with asymmetric key
+#### Example-2: Encrypt/Decrypt
 ```Java
 // Generate random asymmetric key
 KeyPair asymmetricKey = CWCryptoUtils.generateAsymmetricKey();
 
 // Encrypt data with public key
-String originData = "Color the wind";
+byte[] originData = CWStreamUtils.stringToBytes("Color the wind");
 byte[] encryptedData = CWCryptoUtils.encrypt(asymmetricKey.getPublic(), originData );
 
 // Decrypt data with private key
 // Only one with private key can decrypt your data
 originData = CWCryptoUtils.decrypt(asymmetricKey.getPrivate(), encryptedData);
+
+```
+
+***
+
+
+## Encrypt/Decrypt with Asymmetric Key and Session Key
+
+The mechanism is similar as HTTPs which provide high security connection and data transferring   
+For example: If your friend want to send to you a private message
+1. First, your friend create his `session key` then use your public key create a `encrypt session key`  
+  Other and thief will not know about this `session key`  
+2. Your friend send to you the `encrypted session key` to create a secure connection
+3. Your friend then use `session key` to encrypt private message before sending to you  
+  Note: use `session key` not encrypt session key 
+3. You use your private key to decrypt `encrypted session key` that your friend send to you at step-2
+4. The you use `session key` to decrypt encrypted private message  
+
+If somehow, the thief can steal private message, he cannot decrypt it because he may not known the `encrypt session key` that your friend send to you.    
+If somehow, the thief also can steal `encrypt session key`, he also cannot decrypt private message, because he does not know your `private key`.  
+$\color{red}{\textsf{So, keep your private key carefully}}$   
+$\color{red}{\textsf{You can secure your private key by encrypting it with an app key or password also}}$   
+
+```Java
+// Create your own app secret key which remains unchanged
+// You should save this appKey to somewhere, for example, local file
+String randomSeed = "BVST^&Y()I#)_MKLBNDB164T&^*Y)i0-r";
+File appKeyFile = new File("/path/app-key-file");
+SecretKey appKey = CWCryptoUtils.generateSymmetricKey(randomSeed, 16);
+CWFileUtils.write(appKey.getEncoded(), appKeyFile);
+```
+
+```Java
+// Generate asymmetric key (public/private key)
+KeyPair asymmetricKey = CWCryptoUtils.generateAsymmetricKey();
+
+// Store public key to file
+CWFileUtils.write(asymmetricKey.getPublic().getEncoded(), publicKeyFile);
+
+// For private key, use app secret key to encrypt then store to file
+// Note: do not allow other people know the private key
+byte[] encryptedPrivateKey = CWCryptoUtils.encrypt(appKeyFile , asymmetricKey.getPrivate().getEncoded());
+CWFileUtils.write(encryptedPrivateKey, privateKeyFile);
+```
+
+```Java
+// Create a random session key
+SecretKey sessionKey = CWCryptoUtils.generateSymmetricKey("a random seed here", 16);
+
+// Encrypt session key by by public key
+// You should save session key somewhere and do not allow other people to know about it
+byte[] encryptSessionKey = CWCryptoUtils.encrypt(publicKey, sessionKey.getEncoded());
+CWFileUtils.write(encryptSessionKey , sessionKeyFile);
+```
+
+```Java
+// 4. encrypt the text using session key
+byte[] originText = CWStreamUtils.stringToBytes("Color the wind");
+byte[] encryptedText = CWCryptoUtils.encrypt(sessionKey.getEncoded(), originText);
+```
+
+```Java
+// 5. For decryption: we need the following keys:
+// +++ app secret key
+// +++ encrypted private key
+// +++ encrypted session key
+
+// First We decrypt private key using app secret key first
+byte[] privateKeyByte = CWCryptoUtils.decrypt(appKeyFile, CWFileUtils.read(privateKeyFile))
+PrivateKey privateKey = CWCryptoUtils.decodePrivateKey(privateKeyByte);
+
+// Secondly, we decrypt session key using private key
+byte[] decryptedSessionKey = CWCryptoUtils.decrypt(privateKey, CWFileUtils.read(sessionKeyFile));
+
+// Thirdly, we decrypt data using session key
+originText= CWCryptoUtils.decrypt(decryptedSessionKey, encryptedText);
 
 ```
