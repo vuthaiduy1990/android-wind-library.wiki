@@ -3,22 +3,22 @@
 ## Documentation
 * [Setup](./setup)
 * GUI ToolKit
-  * [Button](./button)
-  * [Checkbox](./checkbox)
-  * [Popup](./popup)
-  * [Menu & Toolbar](./menu-toolbar)
-  * [Dropdown](./dropdown)
-  * [Search Box](./search-box)
-  * [Tag Bog](./tag-box)
-  * [Recycle View](./recycle-view)
-  * [Calendar](./calendar)
+  * [Button](./Button)
+  * [Checkbox](./Checkbox)
+  * [Popup](./Popup)
+  * [Menu & Toolbar](./Menu-Toolbar)
+  * [Dropdown](./Dropdown)
+  * [Search Box](./Search-Box)
+  * [Tag Bog](./Tag-Box)
+  * [Recycle View](./Recycle-View)
+  * [Calendar](./Calendar)
 * Utilities
-  * [File Management](./file-management)
-  * [Crypto](./crypto)
-  * [Fake Search Engine](./fake-search-engine)
-  * [SQLite Wrapper](./db-wrapper)
-  * [GSON Wrapper](./gson-wrapper)
-  * [Others](./others)
+  * [File Management](./File-Management)
+  * [Crypto](./Crypto)
+  * [Fake Search Engine](./Fake-Search-Engine)
+  * [SQLite Wrapper](./DB-Wrapper)
+  * [GSON Wrapper](./Gson-Wrapper)
+  * [Others](./Others)
 
 ## DEMO with Bamboo Note Application
 
