@@ -99,10 +99,49 @@ Some supported function
 
 ***
 
-
 ## Insert/Update
 
+* `<T extends CWTable> long insert(Iterable<T> entities)`
+* `<T extends CWTable> long insert(T... entities)`
+* `<T extends CWTable> int update(T... entities)`
+* `<T extends CWTable> int update(Iterable<T> entities)`
+* `<T extends CWTable> int update(T entity, String[] columns)`
+* `<T extends CWTable> int update(Iterable<T> entities, String[] columns)`
+* `<T extends CWTable> boolean upsert(T entity)`
+
+$\color{red}{\textsf{Note: each entity must set the hash}}$    
+The insert/update is performed with transaction and rollback if failed
+
+**Example-1:** Insert new data
+```Java
+Reminder item = new Reminder();
+item.setHash(CWAndroidUtils.randomHash(null, "seed")); 
+long id = WindDB.$.insert(item);
+
+// You can insert many item with different class type
+// Id of lasted inserted row or -1 if error occurs
+long id = WindDB.$.insert(reminder, event, note);
+
+// Insert list of items
+List<Reminder> items = new LinkedList<>();
+WindDB.$.insert(items);
+```
+
+**Example-2:** Update data
+```Java
+```
+
 ## Delete
+
+* `<T extends CWTable> int delete(Iterable<T> entities)`
+* <T extends CWTable> int delete(Class<T> type, String where, String[] args)
+* `<T extends CWTable> int deleteByHash(Class<T> type, String hash)`
+* `<T extends CWTable> int deleteByHash(Class<T> type, Collection<String> hashes)`
+* `<T extends CWTable> int deleteByHash(Class<T> type, String... hashes)`
+* `<T extends CWTable> int deleteByCol(Class<T> type, String col, String value)`
+* `<T extends CWTable> int deleteByCol(Class<T> type, String col, Collection<String> values)`
+* `<T extends CWTable> int deleteByCol(Class<T> type, String col, String... values)`
+* `<T extends CWTable> int clear(Class<T> table)`
 
 ## Query
 
