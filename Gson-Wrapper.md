@@ -1,4 +1,5 @@
 ## A simple wrapper of [GSON](https://github.com/google/gson) library
+Don't mind about complicated configuration or how to use library because Windson is simple.
 
 * `JsonElement serialize(Object obj)`
 * `<T> T deserialize(JsonElement json, Class<T> clazz)`
@@ -37,6 +38,9 @@ public class YourWaifu {
    // You can configure JSON file name
    @SerializedName("rtm")
    private Map<String, Rating> rateMap;
+
+   // Will not parse transient member
+   private transient String temporary;
 }
 
 public enum ThreadLevel {
