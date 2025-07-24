@@ -90,6 +90,12 @@ public class Build100 extends CWBuild {
     }
 }
 ```
+Some supported function
+* `WindDB.$.createTable(Class<? extends CWTable> clazz)`
+* `WindDB.$.dropTable(Class<? extends CWTable> clazz)`
+* `WindDB.$.addColumn(Class<? extends CWTable> clazz, String colName, String type)`
+* `WindDB.$.createIndex(Class<? extends CWTable> clazz, String colName)`
+
 
 ***
 
@@ -100,5 +106,6 @@ public class Build100 extends CWBuild {
 
 ## Query
 
+## Customer query and execution
 
 
