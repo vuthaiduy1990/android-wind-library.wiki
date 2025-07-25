@@ -14,6 +14,7 @@
   * [Calendar](./Calendar)
 * Utilities
   * [File Management](./File-Management)
+  * [Math](./Math)
   * [Crypto](./Crypto)
   * [Fake Search Engine](./Fake-Search-Engine)
   * [SQLite Wrapper](./DB-Wrapper)
