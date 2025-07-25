@@ -21,6 +21,29 @@
 * `String rgbToHex(int r, int g, int b)`
 
 ## CWDateUtils
+* `Date getStartOfDay(Calendar cal, Date date)`
+* `Date getStartOfDay(Calendar cal)`
+* `Date getEndOfDay(Calendar cal, Date date)`
+* `Date getEndOfDay(Calendar cal)`
+* `int diffDays(Date startDate, Date endDate)`
+
+## CWImageUtils
+
+* `Bitmap drawableToBitmap(Drawable drawable)`
+* `Bitmap drawbleToBitmap(Context context, int drawableRes)`
+* `byte[] bitmapToBytes(Bitmap bitmap, Bitmap.CompressFormat format)`
+* `Bitmap streamToBitmap(InputStream stream, int width, int height)`
+* `Bitmap fileToBitmap(File imageFile, int width, int height)`
+* `Bitmap loadBitmap(AssetManager assetMgr, String fileName)`
+* `Bitmap loadBitmap(AssetManager assetMgr, String fileName, int width, int height)`
+* `File write(Bitmap bmp, File file, Bitmap.CompressFormat format)`
+* `Bitmap getRoundedBitmap(Bitmap bitmap, int pixels)`
+* `Bitmap compress(String filePath, float maxWidth, float maxHeight, boolean checkRotation)`
+
+## CWMathUtils
+
+* ``
+* ``
 * ``
 * ``
 * ``
