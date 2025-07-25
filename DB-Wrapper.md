@@ -228,9 +228,27 @@ List<Reminder> items = WindDB.$.find(Reminder.class, columns, where, args, order
 // Select WHERE IN clause
 // Note: columns = null -> return all columns
 List<Reminder> items = WindDB.$.find(Reminder.class, null, "node_id IN (?, ?)", new String[]{"xxx", "yyy", "zzz"})
-
 ```
 
-## Customer query and execution
+## Complicated Customer SQL with transaction
+
+You can write your own complicated SQL and execute it.
+```Java
+// use transaction to ensure the integrity of data
+SQLiteDatabase db = this.getWritableDatabase();
+    db.beginTransactionNonExclusive();
+    try {
+        db.execSQL("DELETE FROM reminder WHERE alarm_time > ?", new Object[] {1145451});
+        db.execSQL("DELETE FROM event WHERE event_id= ? ", new String[]{"1145451"});
+        db.setTransactionSuccessful();
+
+    } catch (Exception ex) {
+        // Handle exception
+    }
+    db.endTransaction();
+```
+
+
+
 
 
