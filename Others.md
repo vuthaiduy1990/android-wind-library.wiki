@@ -39,12 +39,3 @@
 * `File write(Bitmap bmp, File file, Bitmap.CompressFormat format)`
 * `Bitmap getRoundedBitmap(Bitmap bitmap, int pixels)`
 * `Bitmap compress(String filePath, float maxWidth, float maxHeight, boolean checkRotation)`
-
-## CWMathUtils
-
-* ``
-* ``
-* ``
-* ``
-* ``
-* ``
