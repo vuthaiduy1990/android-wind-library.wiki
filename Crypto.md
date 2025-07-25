@@ -25,7 +25,7 @@ See more at `https://docs.oracle.com/javase/9/docs/specs/security/standard-names
 
 Use AES (Cipher algorithm) and GCM (Galois/Counter Mode) 
 
-#### Example-1:
+#### Example-1: use random Symmetric Key
 ```Java
 // Generate a random secret Symmetric Key with random seed
 String seed = "v56JBdk75^&*GU156OJ^*(x"; 
@@ -49,7 +49,7 @@ byte[] decrypted = CWCryptoUtils.decrypt(secretKey, encrypted);
 originText = CWStreamUtils.bytesToString(decrypted);
 ```
 
-#### Example-2:
+#### Example-2: Encrypt/Decrypt with password
 ```Java
 // Generate secret key based on your password
 String password = "your stupid password"; 
