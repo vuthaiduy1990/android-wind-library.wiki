@@ -25,7 +25,7 @@ See more at `https://docs.oracle.com/javase/9/docs/specs/security/standard-names
 
 Use AES (Cipher algorithm) and GCM (Galois/Counter Mode) 
 
-#### Example-1: use random Symmetric Key
+#### Example-1: Use random Symmetric Key
 ```Java
 // Generate a random secret Symmetric Key with random seed
 String seed = "v56JBdk75^&*GU156OJ^*(x"; 
