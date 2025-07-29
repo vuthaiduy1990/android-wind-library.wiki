@@ -15,3 +15,5 @@ data = BlackHole.$.poll(AnyData.class);
 // Remove data from Black Hole
 data = BlackHole.$.destroy(AnyData.class);
 ```
+
+Technically, it's just a singleton class 😄😄😄
