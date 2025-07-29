@@ -39,3 +39,9 @@
 * `File write(Bitmap bmp, File file, Bitmap.CompressFormat format)`
 * `Bitmap getRoundedBitmap(Bitmap bitmap, int pixels)`
 * `Bitmap compress(String filePath, float maxWidth, float maxHeight, boolean checkRotation)`
+
+## WindFactory
+
+* `List<CurrencyWrapper> getAvailableCurrencies()`
+* `List<LocaleWrapper> getAvailableLocales()`
+* `List<TimezoneWrapper> getAvailableTimezones()`
