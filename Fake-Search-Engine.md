@@ -5,6 +5,7 @@ Support non-space breaking language such as Chinese, Japanese, Korean, Thai
 ```Java
 CWNLPEngine engine = new CWNLPEngine<>(null);
 engine.load(new NLPString("color the wind"));
+engine.load(new NLPString("Gone with the wind"));
 engine.build();
 
 engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
