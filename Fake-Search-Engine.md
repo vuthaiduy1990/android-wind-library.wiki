@@ -165,7 +165,10 @@ engine.doMatching("wind", ...); // match text-1, text-3
 
 ```
 
-## Your data need to implement INLPText
+***
+
+
+## Implement INLPText
 
 To engine can consume your data, the data model need to implement INLPText.  
 For example
