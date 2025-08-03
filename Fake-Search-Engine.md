@@ -11,7 +11,8 @@ engine.build();
 engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
     @Override
     public NLPMatchResult<T> onSuccess(NLPMatchResult<T> result) {
-        // Do something with your matching result here
+        boolean result = result.isMatching()
+        // Do something here
         return super.onSuccess(result);
     }
 
@@ -22,5 +23,130 @@ engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
     }
 });
 
+```
+
+## Configuration
+
+```Java
+// Configure the engine
+CWNLPEngine.Options opt = new CWNLPEngine.Options();
+opt.caseSensitive = true;
+
+CWNLPEngine engine = new CWNLPEngine<>(null, opt);
+```
+
+### `opt.strip (default = true)`
+Strip while space at the beginning and the end of text.  
+Auto Replace multiple while spaces by a single while space for quick matching.  
+For example: 
+`  Color    the wind  ` -> `Color the wind`
+
+### `opt.caseSensitive (default = false)`
+Match case-sensitive or not (uppercase and lowercase)
+```Java
+engine.load(new NLPString("COLOR the wind"));
+engine.doMatching("color", ...)
+
+Result:
+If opt.caseSensitive = true -> no matching
+If opt.caseSensitive = false -> matching
+```
+
+### `opt.escapeSpecialChars (default = false)`
+### `opt.specialChars (default = CWUnicode.LATIN_SYMBOLS)`
+
+Allow special characters when performing the matching
+```Java
+engine.load(new NLPString("color %$%^$^ the wind"));
+
+// Auto remove special characters %$%^$^
+opt.escapeSpecialChars = false
+engine.doMatching("color the wind", ...) -> matching
+
+// Escape and keep comparing special characters
+opt.escapeSpecialChars = true
+engine.doMatching("color the wind", ...) -> not matching
+```
+Support more unicode character by regions
+* `CHINA_CHARS`: Chinese
+* `JAV_CHARS`: Japanese
+* `KOR_CHARS`: Korean
+* `THAI_CHARS`: Thai
+
+### `opt.fullMatch (default = true)`
+true: full matching  
+false: partial matching  
+```Java
+text-1: engine.load(new NLPString("color the wind"));
+text-2: engine.load(new NLPString("gone with the wind"));
+engine.doMatching("color the wind", ...)
+
+// Match with text-1 only
+opt.fullMatch = true
+
+// Match with both text-1 and text-2 because text-2 contains "the wind"
+opt.fullMatch = false
+```
+
+### `opt.greedy (default = false)`
+Match to engine of text
+``` Java
+engine.load(new NLPString("Gone with the wind. Color the wind"));
+engine.doMatching("wind", ...)
+
+// Match with first "wind" word.
+opt.greedy = false;
+engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
+    @Override
+    public NLPMatchResult<T> onSuccess(NLPMatchResult<T> result) {
+        result.isMatching() // true
+
+        // Match the first "wind" word
+        results.indexes.get(0) // return 15: start index of first wind
+        results.indexes.get(1) // return 18: end index of first wind
+        return super.onSuccess(result);
+    }
+});
+
+// Match with first "wind" word.
+opt.greedy = true;
+engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
+    @Override
+    public NLPMatchResult<T> onSuccess(NLPMatchResult<T> result) {
+        result.isMatching() // true
+
+        // Match both "wind" word
+        results.indexes.get(0) // return 15: start index of first wind
+        results.indexes.get(1) // return 19: end index of first wind
+        results.indexes.get(2) // return 30: start index of second wind
+        results.indexes.get(3) // return 35: end index of second wind
+        return super.onSuccess(result);
+    }
+});
+```
+
+### `opt.cache (default = 0)`
+Cache the result for speeding up performance
+0 -> no caching   
+n -> the number of caching result
+
+```Java
+text-1: engine.load(new NLPString("color the wind"));
+text-2: engine.load(new NLPString("I'm fire OK"));
+text-3: engine.load(new NLPString("the wind rise"));
+text-4: engine.load(new NLPString("Stuck with the known, unable to see the unknown"));
+opt.cache = 2
+
+// Find in all text
+// Create one cache
+engine.doMatching("wind", ...); // match text-1, text-3
+
+// Find in text-1 and text-3 only -> fast matching
+// Create the second cache
+engine.doMatching("wind rise", ...); // match text-3
+
+// Get result directly from cache -> very fast matching
+engine.doMatching("wind", ...); // match text-1, text-3
 
 ```
+
