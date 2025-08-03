@@ -25,6 +25,11 @@ engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
 
 ```
 
+### $\color{red}{\textsf{Best practice:  }}$   
+`engine.freeMemory`: if you does not use engine anymore 
+
+
+
 ## Configuration
 
 ```Java
@@ -79,14 +84,24 @@ false: partial matching
 ```Java
 text-1: engine.load(new NLPString("color the wind"));
 text-2: engine.load(new NLPString("gone with the wind"));
-engine.doMatching("color the wind", ...)
 
 // Match with text-1 only
+engine.doMatching("color the wind", ...)
 opt.fullMatch = true
 
-// Match with both text-1 and text-2 because text-2 contains "the wind"
-opt.fullMatch = false
+// Match with both text-1 and text-2 because
+// + Text-1 contains "wind"
+// + Text-2 contains "gone"
+opt.fullMatch = false;
+engine.doMatching("color gone", new CWCallback<NLPMatchResult<T>>() {
+    @Override
+    public NLPMatchResult<T> onSuccess(NLPMatchResult<T> result) {
+        // trigger two times for two results
+        result.isMatching() // true
+    }
+});
 ```
+You can get the key matching by `result.keys`
 
 ### `opt.greedy (default = false)`
 Match to engine of text
@@ -108,7 +123,7 @@ engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
     }
 });
 
-// Match with first "wind" word.
+// Match with both "wind" word.
 opt.greedy = true;
 engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
     @Override
@@ -150,3 +165,48 @@ engine.doMatching("wind", ...); // match text-1, text-3
 
 ```
 
+## Your data need to implement INLPText
+
+To engine can consume your data, the data model need to implement INLPText.  
+For example
+```Java
+class YourData implements INLPText {
+    @Override
+    public String nlpTextId(@Nullable Context context) {
+        return "id of data";
+    }
+
+    @Override
+    public String nlpRawText(@Nullable Context context) {
+        return "data text for searching";
+    }
+}
+```
+Note: you also can `NLPString` class if your data is simple text type only
+
+## Build and Rebuild
+```Java
+// Normal load data and build
+engine.load(new NLPString("color the wind"));
+engine.load(new NLPString("Gone with the wind"));
+engine.build();  //  build all loaded data
+
+// Update and rebuild  all loaded data
+engine.load(new NLPString("add more text"));
+engine.remove(text);
+dataModel.update(text);
+engine.rebuild();
+
+// Rebuild the specific data only
+data = new NLPString("new text");
+engine.rebuild(data);
+```
+
+## Other function
+* `void freeMemory()`
+* `void clearCache()`
+* `Map<String, List<NLPMatchResult<T>>> getCaches()`
+* `String getCookedText(T target)`: return data text which already parsed for processing. For example, remove whitespace
+* `List<T> targets()`: return all loaded data
+* `void remove(T target)`: remove given data
+* `void remove(String targetId)`: remove given data by ID
