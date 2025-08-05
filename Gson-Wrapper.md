@@ -1,4 +1,4 @@
-## A simple wrapper of [GSON](https://github.com/google/gson) library
+## &#128204; A simple wrapper of [GSON](https://github.com/google/gson) library
 Don't mind about complicated configuration or how to use library because Windson is simple.
 
 * `JsonElement serialize(Object obj)`
@@ -9,7 +9,7 @@ Don't mind about complicated configuration or how to use library because Windson
 * `<T> T parse(@NonNull byte[] jsonBytes, Class<T> clazz)`
 * `void write(Object obj, @NonNull File file)`
 
-### Configure
+## &#128204; Configure
 
 ```Java
 Windson.mock(new Windson(BuildConfig.DEBUG) {
