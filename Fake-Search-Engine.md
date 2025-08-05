@@ -1,4 +1,4 @@
-## A simple and fast text matching engine
+## &#128204; A simple and fast text matching engine
 Simple code, easy to use  
 Support non-space breaking language such as Chinese, Japanese, Korean, Thai
 
@@ -30,7 +30,7 @@ engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
 
 
 
-## Configuration
+## &#128204; Configuration
 
 ```Java
 // Configure the engine
@@ -40,13 +40,13 @@ opt.caseSensitive = true;
 CWNLPEngine engine = new CWNLPEngine<>(null, opt);
 ```
 
-### `opt.strip (default = true)`
+### &#128296; `opt.strip (default = true)`
 Strip while space at the beginning and the end of text.  
 Auto Replace multiple while spaces by a single while space for quick matching.  
 For example: 
 `  Color    the wind  ` -> `Color the wind`
 
-### `opt.caseSensitive (default = false)`
+### &#128296; `opt.caseSensitive (default = false)`
 Match case-sensitive or not (uppercase and lowercase)
 ```Java
 engine.load(new NLPString("COLOR the wind"));
@@ -57,7 +57,7 @@ If opt.caseSensitive = true -> no matching
 If opt.caseSensitive = false -> matching
 ```
 
-### `opt.escapeSpecialChars (default = false)`
+### &#128296; `opt.escapeSpecialChars (default = false)`
 ### `opt.specialChars (default = CWUnicode.LATIN_SYMBOLS)`
 
 Allow special characters when performing the matching
@@ -78,7 +78,7 @@ Support more unicode character by regions
 * `KOR_CHARS`: Korean
 * `THAI_CHARS`: Thai
 
-### `opt.fullMatch (default = true)`
+### &#128296; `opt.fullMatch (default = true)`
 true: full matching  
 false: partial matching  
 ```Java
@@ -103,7 +103,7 @@ engine.doMatching("color gone", new CWCallback<NLPMatchResult<T>>() {
 ```
 You can get the key matching by `result.keys`
 
-### `opt.greedy (default = false)`
+### &#128296; `opt.greedy (default = false)`
 Match to engine of text
 ``` Java
 engine.load(new NLPString("Gone with the wind. Color the wind"));
@@ -140,7 +140,7 @@ engine.doMatching("color", new CWCallback<NLPMatchResult<T>>() {
 });
 ```
 
-### `opt.cache (default = 0)`
+### &#128296; `opt.cache (default = 0)`
 Cache the result for speeding up performance
 0 -> no caching   
 n -> the number of caching result
@@ -168,7 +168,7 @@ engine.doMatching("wind", ...); // match text-1, text-3
 ***
 
 
-## Implement INLPText
+## &#128204; Implement INLPText
 
 To engine can consume your data, the data model need to implement INLPText.  
 For example
@@ -187,7 +187,7 @@ class YourData implements INLPText {
 ```
 Note: you also can `NLPString` class if your data is simple text type only
 
-## Build and Rebuild
+## &#128204; Build and Rebuild
 ```Java
 // Normal load data and build
 engine.load(new NLPString("color the wind"));
@@ -205,7 +205,7 @@ data = new NLPString("new text");
 engine.rebuild(data);
 ```
 
-## Other function
+## &#128204; Other function
 * `void freeMemory()`
 * `void clearCache()`
 * `Map<String, List<NLPMatchResult<T>>> getCaches()`
