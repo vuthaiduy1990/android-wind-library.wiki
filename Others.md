@@ -1,4 +1,4 @@
-## CWAndroidUtils
+## &#128204; CWAndroidUtils
 
 * `isNetworkConnected(Context context)`
 * `isGpsAvailable(Context context)`
@@ -13,21 +13,21 @@
 * `void shareApp(Context context)`
 * `void sendEmail(Context context, String email, String subject, String body)`
 
-## CWColorUtils
+## &#128204; CWColorUtils
 
 * `String[] POKE_COLORS`
 * `String randomColor()`
 * `String randomPokeColor()`
 * `String rgbToHex(int r, int g, int b)`
 
-## CWDateUtils
+## &#128204; CWDateUtils
 * `Date getStartOfDay(Calendar cal, Date date)`
 * `Date getStartOfDay(Calendar cal)`
 * `Date getEndOfDay(Calendar cal, Date date)`
 * `Date getEndOfDay(Calendar cal)`
 * `int diffDays(Date startDate, Date endDate)`
 
-## CWImageUtils
+## &#128204; CWImageUtils
 
 * `Bitmap drawableToBitmap(Drawable drawable)`
 * `Bitmap drawbleToBitmap(Context context, int drawableRes)`
@@ -40,7 +40,7 @@
 * `Bitmap getRoundedBitmap(Bitmap bitmap, int pixels)`
 * `Bitmap compress(String filePath, float maxWidth, float maxHeight, boolean checkRotation)`
 
-## WindFactory
+## &#128204; WindFactory
 
 * `List<CurrencyWrapper> getAvailableCurrencies()`
 * `List<LocaleWrapper> getAvailableLocales()`
