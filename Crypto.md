@@ -1,4 +1,4 @@
-## Hash String
+## &#128204; Hash String
 * `String CWCryptoUtils.hash(String text, String algorithm)`
 * `byte[] CWCryptoUtils.hashBytes(String text, String algorithm)`
 * `String CWCryptoUtils.md5(String text)`
@@ -16,7 +16,7 @@ See more at `https://docs.oracle.com/javase/9/docs/specs/security/standard-names
 
 ***
 
-## Encrypt and Decrypt with Symmetric Key
+## &#128204; Encrypt and Decrypt with Symmetric Key
 * `SecretKey CWCryptoUtils.generateSymmetricKey(@Nullable String seed, int keySize)`
 * `byte[] CWCryptoUtils.encrypt(SecretKey secretKey, byte[] data)`
 * `byte[] CWCryptoUtils.encrypt(byte[] secretKey, byte[] data)`
@@ -69,7 +69,7 @@ byte[] decrypted = CWCryptoUtils.decrypt(secretKey, encrypted);
 
 ***
 
-## Encrypt/Decrypt with Asymmetric Key
+## &#128204; Encrypt/Decrypt with Asymmetric Key
 * `KeyPair CWCryptoUtils.generateAsymmetricKey()`
 * `PublicKey CWCryptoUtils.decodePubicKey(@NonNull byte[] data)`
 * `PrivateKey CWCryptoUtils.decodePrivateKey(@NonNull byte[] data)`
@@ -111,7 +111,7 @@ originData = CWCryptoUtils.decrypt(asymmetricKey.getPrivate(), encryptedData);
 ***
 
 
-## Encrypt/Decrypt with Asymmetric Key and Session Key
+## &#128204; Encrypt/Decrypt with Asymmetric Key and Session Key
 
 The mechanism is similar as HTTPs which provide high security connection and data transferring   
 For example: If your friend want to send to you a private message
@@ -187,7 +187,7 @@ originText= CWCryptoUtils.decrypt(decryptedSessionKey, encryptedText);
 ***
 
 
-## Same crypto logic with IOS Swift
+## &#128204; Same crypto logic with IOS Swift
 
 If you develop IOS app also and want to sync data with Android app, the encrypt/decrypt logic in both system must be same.  
 You can refer encrypt/decrypt code with IOS Swift here
