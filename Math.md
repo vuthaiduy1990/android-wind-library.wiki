@@ -1,6 +1,6 @@
 # CWMathUtils
 
-## Round number
+## &#128204; Round number
 
 * `double round(double value, int places)`
 * `float round(float value, int places)`
@@ -16,7 +16,7 @@ round(1.16, 1) = 1.2
 round(-1.16, 1) = -1.2
 ```
 
-## Truncate number
+## &#128204; Truncate number
 
 `float truncate(float value, int places)`
 
@@ -31,13 +31,13 @@ round(1.16f, 1) = 1.1
 round(-1.16f, 1) = -1.1
 ```
 
-## Random number
+## &#128204; Random number
 
 * `int random(int min, int max)`
 * `float random(float min, float max)`
 * `double random(double min, double max)`
 
-## Shuffle array
+## &#128204; Shuffle array
 
 * `int[] shuffle(int start, int end)`
 * `<T> T[] shuffle(Class<T> clazz, T[] array, boolean keepOrigin)`
