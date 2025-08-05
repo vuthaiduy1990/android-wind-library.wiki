@@ -2,7 +2,7 @@
 No complicated setup, no complicate code   
 If your application does not require complicated DB design, lets speed it up with `WindDB`
 
-## Setup
+## &#128204; Setup
 
 In your application, initialize the WindDB with a few simple steps
 
@@ -27,7 +27,7 @@ public class BambooApplication extends Application {
 }
 ```
 
-## Define table
+## &#128204; Define table
 Your table must extends `CWTable` class. Each table has a unique `hash` string that used as ID of table.   
 
 For example
@@ -63,7 +63,7 @@ public class Reminder extends CWTable {
 }
 ```
 
-## Migration
+## &#128204; Migration
 If you upgrade your software and have DB change, you need to write migration SQL script.  
 But with WindDB, you can do that with some simple Java Code.
 
@@ -111,7 +111,7 @@ Some supported function
 
 ***
 
-## Insert/Update
+## &#128204; Insert/Update
 
 * `<T extends CWTable> long insert(Iterable<T> entities)`
 * `<T extends CWTable> long insert(T... entities)`
@@ -162,7 +162,7 @@ WindDB.$.update(item, new String[] {"title", "alarm_time"});
 WindDB.$.upsert(item);
 ```
 
-## Delete
+## &#128204; Delete
 
 * `<T extends CWTable> int delete(Iterable<T> entities)`
 * <T extends CWTable> int delete(Class<T> type, String where, String[] args)
@@ -191,7 +191,7 @@ WindDB.$.clear(Reminder.class);
 
 ```
 
-## Query
+## &#128204; Query
 
 * `<T extends CWTable> List<T> find(Class<T> tableClazz, String[] columns, String where, String[] args, String groupBy, String having, String orderBy, String limit)`
 * `<T extends CWTable> List<T> find(Class<T> type, String[] columns, String where, String[] args)`
