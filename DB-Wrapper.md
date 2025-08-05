@@ -230,7 +230,7 @@ List<Reminder> items = WindDB.$.find(Reminder.class, columns, where, args, order
 List<Reminder> items = WindDB.$.find(Reminder.class, null, "node_id IN (?, ?)", new String[]{"xxx", "yyy", "zzz"})
 ```
 
-## Complicated Customer SQL with transaction
+## &#128204; custom SQL with transaction
 
 You can write your own complicated SQL and execute it.
 ```Java
