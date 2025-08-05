@@ -1,6 +1,6 @@
 <img src="https://github.com/vuthaiduy1990/android-wind-library/blob/master/button.gif" height="640"/>
 
-## Quick way to create a beautiful button.
+## &#128204; Quick way to create a beautiful button.
 
 ```xml
 <the.wind.library.view.Button
@@ -24,9 +24,12 @@
     app:textSize="@dimen/com_label_size"
     app:textColor="@color/success"
     app:text="@string/delete_button" />
+
+// For other setting, for example, padding, margin, background, etc, extends from base Android View
 ```
 
-### `type`
+
+### `type (app:inlineIcon)`
 
 * PRIMARY
 * PRIMARY_LIGHT
@@ -35,12 +38,44 @@
 * INFO
 * INFO_LIGHT
 * HIGHLIGHT
-* 
-* 
-* 
-* 
-* 
-* 
-* 
-* 
+* HIGHLIGHT_LIGHT
+* WARNING
+* WARNING_LIGHT
+* DANGER
+* DANGER_LIGHT
+* GRAY
+* GRAY_LIGHT
+* NEUTRAL
+* NEUTRAL_LIGHT
 
+### `inlineIcon (app:inlineIcon, default: null)`
+
+Support some predefined inline icon
+* OK
+* EDIT
+* SAVE
+* TRASH
+* WAITING
+* SEARCH
+* INFO
+* LOCK
+* SETTING
+
+### &#128296; Set custom Icon
+Set via layout XML
+```xxx
+// For static icon
+app:customIcon="@drawable/com_ic_save"
+
+// For animation icon
+app:customAnim="@raw/button_waiting"
+```
+#### Set via Java code programmatically
+```java
+// set static icon  
+setCustomIcon(@DrawableRes int resId)
+
+// For animation icon
+setCustomAnim(@RawRes int resId)`
+``` 
+For animation icon, you can get free JSON from https://lottiefiles.com/featured-free-animations
