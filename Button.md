@@ -1,6 +1,6 @@
 <img src="https://github.com/vuthaiduy1990/android-wind-library/blob/master/button.gif" height="640"/>
 
-## &#128204; Quick way to create a beautiful button.
+## &#128204; Quick way to create a beautiful button with few code
 
 ```xml
 <the.wind.library.view.Button
@@ -10,7 +10,7 @@
     app:text="@string/delete_button" />
 ```
 
-## Full configuration
+## &#128204; Full attributes and configuration
 ```xml
 <the.wind.library.view.Button
     android:layout_width="wrap_content"
@@ -28,8 +28,7 @@
 // For other setting, for example, padding, margin, background, etc, extends from base Android View
 ```
 
-
-### `type (app:inlineIcon)`
+### &#128296; `type (app:inlineIcon)`
 
 * PRIMARY
 * PRIMARY_LIGHT
@@ -48,7 +47,7 @@
 * NEUTRAL
 * NEUTRAL_LIGHT
 
-### `inlineIcon (app:inlineIcon, default: null)`
+### &#128296; `inlineIcon (app:inlineIcon, default: null)`
 
 Support some predefined inline icon
 * OK
@@ -62,7 +61,8 @@ Support some predefined inline icon
 * SETTING
 
 ### &#128296; Set custom Icon
-Set via layout XML
+
+#### Set via layout XML
 ```xxx
 // For static icon
 app:customIcon="@drawable/com_ic_save"
@@ -79,3 +79,22 @@ setCustomIcon(@DrawableRes int resId)
 setCustomAnim(@RawRes int resId)`
 ``` 
 For animation icon, you can get free JSON from https://lottiefiles.com/featured-free-animations
+
+
+### &#128296; Set icon size (app:iconSize)
++ phone: default = 18dp
++ tablet: default = 22dp
++ large table: default = 24dp
+
+### &#128296; Set text
+```xml
+app:textSize="@dimen/com_label_size"
+app:textColor="@color/success"
+app:text="@string/action_menu_settings"
+``` 
+
+### &#128296; Set space between text and icon (app:space)
+```xml
+app:spacing="20dp"
+```
+
