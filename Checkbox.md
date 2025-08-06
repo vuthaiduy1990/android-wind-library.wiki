@@ -1,4 +1,4 @@
-<img src="https://github.com/vuthaiduy1990/android-wind-library/blob/master/checkbox.gif" height="420"/>
+<img src="https://github.com/vuthaiduy1990/android-wind-library/blob/master/checkbox.gif" height="420px"/>
 
 ## &#128204; Quick way to create a beautiful checkbox with few code
 
