@@ -19,9 +19,11 @@ popup.buttons().get(1).setOnClickListener(v -> {
 popup.show();
 ```
 
-## Find more DEMO here
+## Find more DEMO and Sample Code here
 - **[Demo](https://play.google.com/store/apps/details?id=the.wind.library.sample)**
 - **[Bamboo Note Application](https://play.google.com/store/apps/details?id=the.wind.bamboo.note)**
+- **[Sample Code 1](https://github.com/vuthaiduy1990/android-wind-library/blob/master/app/src/main/java/the/wind/library/sample/activity/fragment/DialogPage.java)**
+- **[Sample Code 2](https://github.com/vuthaiduy1990/android-wind-library/blob/master/app/src/main/java/the/wind/library/sample/activity/fragment/CustomFormDialogPage.java)**
 
 &nbsp;
 
@@ -98,8 +100,65 @@ dialog.imDone(true);
 
 ```
 
-## &#128204; Some predefined custom dialog
+## &#128204; Selection List Dialog
 
+Your custom selection list dialog must extends `SelectionListDialog`   
+```Java
+public class CurrencyDialog extends SelectionListDialog<CurrencyWrapper> {
+    
+    public CurrencyDialog(@NonNull Context context) {
+        super(context, SelectionMode.SINGLE, dataset);
+        
+        // Setup your dialog title, icon, size, etc. here
+        // This dialog extends the WindDialog therefore can use setting of WindDialog also
+    }
+    
+    // Define your data ID and display text
+    @Override
+    protected String itemId(@NonNull CurrencyWrapper itemData) {
+        return itemData.getCode();
+    }
+
+    @Override
+    protected String itemText(@NonNull CurrencyWrapper itemData) {
+        return itemData.getDisplayText();
+    }
+}
+```
+Support two selection mode   
+* `SelectionMode.SINGLE`: single selection
+* `SelectionMode.MULTIPLE`: multiple selection
+
+#### Enable search box and search engine
+```Java
+dialog.setSearchBoxVisible(true);
+dialog.setSearchEngine(CWNLPEngine<CurrencyWrapper> engine);
+
+setOnSearchBoxListener(new SearchBox.OnSearchListener() {
+    @Override
+    public int onSearch(EditText view, String oldInput, String newInput) {
+        searchEngine.doMatching(newInput, handler);
+	return adapter.getItemCount();
+    }
+});
+
+```
+#### For a detail sample, refer [[CurrencyDialog.java](https://github.com/vuthaiduy1990/android-wind-library/blob/master/library/src/main/java/the/wind/library/dialog/CurrencyDialog.java)]
+
+#### For customizing list item display
+```Java
+dialog.setCustomViewHolderGenerator(new SelectionListAdapter.ViewHolderGenerator<TimezoneWrapper>() {
+    @Override
+    public SelectionListAdapter.ViewHolder<TimezoneWrapper> newViewHolder(ViewGroup parent) {
+        View view = inflater.inflate(R.layout.wl_dialog_timezone_list_item, parent, false);
+        ViewHolder viewHolder = new ViewHolder(view);
+        return viewHolder;
+    }
+})
+```
+Refer sample here [[TimezoneDialog.java](https://github.com/vuthaiduy1990/android-wind-library/blob/master/library/src/main/java/the/wind/library/dialog/TimezoneDialog.java)]
+
+## &#128204; Some predefined Selection List Dialog
 #### Currency Selection Dialog
 ```Java
 // For single selection
@@ -125,41 +184,17 @@ dialog.setOnMultiSelectionListener(new SelectionListDialog.OnMultiSelectionListe
 #### Locale SelectionDialog
 ```Java
 LocaleDialog dialog = new LocaleDialog(context);
-dialog.setOnItemSelectionListener(new SelectionListDialog.OnItemSelectionListener<LocaleWrapper>() {
-    @Override
-    public boolean onSelect(@NonNull SelectionListDialog<LocaleWrapper> dialog, @NonNull View itemView, @NonNull LocaleWrapper data) {
-        return false;
-    }
-});
 ```
 
 #### Time Zone Selection Dialog
 ```Java
 TimezoneDialog dialog = new TimezoneDialog(context);
-dialog.setOnItemSelectionListener(new SelectionListDialog.OnItemSelectionListener<TimezoneWrapper>() {
-    @Override
-    public boolean onSelect(@NonNull SelectionListDialog<TimezoneWrapper> dialog, @NonNull View itemView, @NonNull TimezoneWrapper data) {
-        return false;
-    }
-});
 ```
 
 #### Year & Month Selection Dialog
 ```Java
 YearSelectionDialog dialog= new YearSelectionDialog(context);
-dialog.setOnItemSelectionListener(new SelectionListDialog.OnItemSelectionListener<Integer>() {
-    @Override
-    public boolean onSelect(@NonNull SelectionListDialog<Integer> dialog, @NonNull View itemView, @NonNull Integer year) {
-        return false;
-    }
-});
-
-YearMonthSelectionDialog dialog = new YearMonthSelectionDialog(context) {
-    @Override
-    protected boolean onSelection(@NonNull YearMonthSelectionDialog dialog, int year, int month) {
-        return false;
-    }
-};
+YearMonthSelectionDialog dialog = new YearMonthSelectionDialog(context);
 ```
 
 #### &#128296; Configure title and content text
