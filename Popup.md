@@ -33,6 +33,8 @@ This popup use **LayoutType.TATSUMAKI**
 ```java
 WindDialog popup = new WindDialog(context)
     .apply(DangerTemplate.instance());
+popup.setTitle("Lovemory!");
+popup.setContentText("Won't be able to recover this love")
 ```
 
 ### &#128296; Support some basic templates:
@@ -197,6 +199,8 @@ YearSelectionDialog dialog= new YearSelectionDialog(context);
 YearMonthSelectionDialog dialog = new YearMonthSelectionDialog(context);
 ```
 
+## &#128204; Full Methods & Configurations
+
 #### &#128296; Configure title and content text
 * `WindDialog setContentText(CharSequence text)`
 * `WindDialog setContentText(@StringRes int resId)`
@@ -211,8 +215,6 @@ YearMonthSelectionDialog dialog = new YearMonthSelectionDialog(context);
 * `List<Button> buttons()`: get all buttons
 * `Button addButton(int idx, Button btn)`
 
-
-## &#128204; Methods
 
 
 
