@@ -143,9 +143,9 @@ setOnSearchBoxListener(new SearchBox.OnSearchListener() {
 	return adapter.getItemCount();
     }
 });
-
 ```
-#### For a detail sample, refer [[CurrencyDialog.java](https://github.com/vuthaiduy1990/android-wind-library/blob/master/library/src/main/java/the/wind/library/dialog/CurrencyDialog.java)]
+For a detail sample, refer **[[CurrencyDialog.java](https://github.com/vuthaiduy1990/android-wind-library/blob/master/library/src/main/java/the/wind/library/dialog/CurrencyDialog.java)]**    
+For Search Engine usage, refer **[Fake Search Engine](./Fake-Search-Engine)**
 
 #### For customizing list item display
 ```Java
@@ -158,7 +158,7 @@ dialog.setCustomViewHolderGenerator(new SelectionListAdapter.ViewHolderGenerator
     }
 })
 ```
-Refer sample here [[TimezoneDialog.java](https://github.com/vuthaiduy1990/android-wind-library/blob/master/library/src/main/java/the/wind/library/dialog/TimezoneDialog.java)]
+Refer sample here **[[TimezoneDialog.java](https://github.com/vuthaiduy1990/android-wind-library/blob/master/library/src/main/java/the/wind/library/dialog/TimezoneDialog.java)]**   
 
 ## &#128204; Some predefined Selection List Dialog
 #### Currency Selection Dialog
