@@ -1,4 +1,4 @@
-<img src="https://github.com/vuthaiduy1990/android-wind-library/blob/master/button.gif" height="640"/>
+<img src="https://github.com/vuthaiduy1990/android-wind-library/blob/master/button.gif" height="420"/>
 
 ## &#128204; Quick way to create a beautiful button with few code
 
