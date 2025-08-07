@@ -29,7 +29,7 @@ popup.show();
 
 ## &#128204; Create alert, confirmation, info popup
 
-![](https://github.com/vuthaiduy1990/android-wind-library/blob/master/screenshot/tatsumaki_popup.png)
+![](https://github.com/vuthaiduy1990/android-wind-library/blob/master/screenshot/tatsumaki_popup.png)   
 This popup use **LayoutType.TATSUMAKI**   
 ```java
 WindDialog popup = new WindDialog(context)
