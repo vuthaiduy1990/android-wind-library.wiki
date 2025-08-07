@@ -199,23 +199,102 @@ YearSelectionDialog dialog= new YearSelectionDialog(context);
 YearMonthSelectionDialog dialog = new YearMonthSelectionDialog(context);
 ```
 
+
+***
+
 ## &#128204; Full Methods & Configurations
 
-#### &#128296; Configure title and content text
+#### &#128296; Show/hide popup
+* ``void show()`: show with animation
+* `void showImmediately()`: show without animation
+* `void showImmediately(long timeout)`
+* `void showDelay(long delay)`: time in milliseconds
+* `void showDelay(long delay, long timeout)`: auto close dialog when timeout
+* `void showDelay(long delay, long timeout, CWCallback<?> callback)`
+* `void showTimeout(long timeout)`: auto close dialog when timout
+* `void showTimeout(long timeout, CWCallback<?> callback)`
+
+* `void dismiss()`: close dialog with animation
+* `void dismissImmediately()`: dismiss without animation
+
+Listen event
+```Java
+dialog.setOnShowListener(new DialogInterface.OnShowListener() {
+    @Override
+    public void onShow(DialogInterface dialog) {            
+    }
+});
+
+dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+    @Override
+    public void onDismiss(DialogInterface dialog) {
+            
+    }
+});
+```
+
+#### &#128296; Set title and content text
 * `WindDialog setContentText(CharSequence text)`
 * `WindDialog setContentText(@StringRes int resId)`
 * `void setTitle(@Nullable CharSequence title)`
 * `void setTitle(int titleId)`
 
-#### &#128296; Configure button
+Sub title is valid for for Fubuki layout type only
+* `WindDialog setSubTitle(@Nullable CharSequence subTitle)`: 
+* `WindDialog setSubTitle(@StringRes int subTitleResId)`
 
+#### &#128296; Set header icon
+* `WindDialog setIcon(@DrawableRes int resId)`: set static icon
+* `WindDialog setIcon(Bitmap bitmap)`
+* `WindDialog setLottieIcon(@RawRes int resId)`: set animation icon   
+For animation icon, you can get free JSON from https://lottiefiles.com/featured-free-animations
+* `WindDialog setIconVisible(boolean visible)`
+* `View icon()`
+
+#### &#128296; Add button
 * `WindDialog setButtonText(int idx, CharSequence text)`
 * `WindDialog setButtonText(int idx, @StringRes int resId)`
+* `Button addButton(Button btn`
+* `Button addButton(int idx, Button btn)`
+* `Button addButton(int idx, @NonNull Button.Type type, @NonNull CharSequence text, Button.InlineIcon icon)`
+* `Button addButton(@NonNull Button.Type type, @NonNull CharSequence text, Button.InlineIcon icon)`
 * `Button button()`: get the first button
 * `List<Button> buttons()`: get all buttons
-* `Button addButton(int idx, Button btn)`
 
+#### &#128296; Set custom view
 
+For custom content view
+* `View contentView()`: return content view layout
+* `void setContentView(@LayoutRes int layoutResID)`: set custom content layout
+* `void setContentView(@NonNull View view)`
+* `void setContentView(@NonNull View view, @Nullable ViewGroup.LayoutParams params)`
 
+For custom header/footer. Refer [Sample Code > extraHeaderAndFooterView(View view)](https://github.com/vuthaiduy1990/android-wind-library/blob/master/app/src/main/java/the/wind/library/sample/activity/fragment/DialogPage.java)
+* `ViewGroup headerLayout()`: get header layout
+* `View addViewToHeader(View view)`: add extra view to header
+* `ViewGroup footerLayout()`: get footer layout
+* `View addViewToFooter(int idx, View view)`: add extra view to footer
+* `View addViewToFooter(View view)`
 
+#### &#128296; Set position where to start showing popup
+
+```java
+dialog.setGravity(Gravity.START);
+```
+* `Gravity.START`
+* `Gravity.END`
+* `Gravity.TOP`
+* `Gravity.BOTTOM`
+* `Gravity.CENTER`
+
+#### &#128296; Set showing animation
+```Java
+dialog.setInOutAnimType(WindDialog.InOutAnimType.SWEET_ALERT);
+```
+* `WindDialog.InOutAnimType.SWEET_ALERT`
+* `WindDialog.InOutAnimType.FADE`
+* `WindDialog.InOutAnimType.SLIDE_LEFT_2_RIGHT`
+* `WindDialog.InOutAnimType.SLIDE_RIGHT_2_LEFT`
+* `WindDialog.InOutAnimType.SLIDE_TOP_2_BOTTOM`
+* `WindDialog.InOutAnimType.SLIDE_BOTTOM_2_TOP`
 
