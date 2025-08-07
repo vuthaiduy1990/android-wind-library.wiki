@@ -29,12 +29,13 @@ popup.show();
 
 ## &#128204; Create alert, confirmation, info popup
 
+![](https://github.com/vuthaiduy1990/android-wind-library/blob/master/screenshot/tatsumaki_popup.png)
 This popup use **LayoutType.TATSUMAKI**   
 ```java
 WindDialog popup = new WindDialog(context)
     .apply(DangerTemplate.instance());
 popup.setTitle("Lovemory!");
-popup.setContentText("Won't be able to recover this love")
+popup.setContentText("Won't be able to recover this love")   
 ```
 
 ### &#128296; Support some basic templates:
@@ -50,7 +51,7 @@ popup.setContentText("Won't be able to recover this love")
 * `ProgressTemplate`
 
 ## &#128204; Create custom Fubuki dialog
-
+![](https://github.com/vuthaiduy1990/android-wind-library/blob/master/screenshot/fubuki_dialog.png)   
 This popup use **LayoutType.FUBUKI**   
 ```Java
 WindDialog dialog = new WindDialog(context, WindDialog.LayoutType.FUBUKI);
