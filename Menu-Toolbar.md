@@ -1,6 +1,6 @@
 ## 📌 Take one second to create beautiful menu
-Have you ever found any simple way to create an action menu, or toolbar menu or sidebar menu
-Let see `WindActionMenu` class that extends powerful feature from `WindDialog`
+Have you ever found any simple way to create an action menu, or toolbar menu or sidebar menu   
+Let see `WindActionMenu` class that extends powerful feature from `WindDialog`   
 
 ## Find more DEMO and Sample Code here
 - **[Demo](https://play.google.com/store/apps/details?id=the.wind.library.sample)**
