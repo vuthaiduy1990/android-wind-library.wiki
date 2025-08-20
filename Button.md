@@ -33,7 +33,7 @@
 // For other setting, for example, padding, margin, background, etc, extends from base Android View
 ```
 
-### &#128296; `type (app:inlineIcon)`
+### &#128296; `type (app:type)`
 
 * PRIMARY
 * PRIMARY_LIGHT
