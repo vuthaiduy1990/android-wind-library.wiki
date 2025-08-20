@@ -74,7 +74,7 @@ tagBox .setColors(colors);
 
 ## &#128204; Event
 
-#### Listen click event on item
+#### Listen click event on item (user click on item)
 ```Java
 tagBox.setOnItemClickListener(new TagBox.OnItemClickListener() {
     @Override
@@ -84,7 +84,7 @@ tagBox.setOnItemClickListener(new TagBox.OnItemClickListener() {
 });
 ```
 
-#### Listen remove event on item
+#### Listen remove event on item (user click on remove icon)
 ```Java
 tagBox.setOnItemRemoveListener(new TagBox.OnItemRemoveListener() {
     @Override
