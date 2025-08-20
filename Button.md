@@ -68,7 +68,7 @@ Support some predefined inline icon
 ### &#128296; Set custom Icon
 
 #### Set via layout XML
-```xxx
+```xml
 // For static icon
 app:customIcon="@drawable/com_ic_save"
 
