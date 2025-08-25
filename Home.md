@@ -10,6 +10,7 @@
   * [Dropdown](./Dropdown)
   * [Search Box](./Search-Box)
   * [Tag Bog](./Tag-Box)
+  * [Image Slider](./Image-Slider)
   * [Recycle View](./Recycle-View)
   * [Calendar](./Calendar)
 * Utilities
