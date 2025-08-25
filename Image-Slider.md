@@ -44,6 +44,8 @@ imageSlider.setCurrentItem(0);
 * `void setTitleColor(@ColorInt int color)`
 * `void setTitleSize(@DimenRes int titleSize)`
 
+&nbsp;
+
 ## &#128204; Create introduction dialog
 
 <img src="https://github.com/vuthaiduy1990/android-wind-library/blob/master/screenshot/introduction-dialog.jpg" height="420"/>
