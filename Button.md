@@ -4,10 +4,16 @@
 
 ```xml
 <the.wind.library.view.Button
+    android:id="@+id/button"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     app:type="DANGER"
     app:text="@string/delete_button" />
+
+Button btn = view.findViewById(R.id.button);
+btn.setOnClickListener(v -> {
+  // Handle button click event here
+}
 ```
 
 ## Find more DEMO and Sample Code here
